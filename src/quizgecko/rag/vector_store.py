@@ -47,9 +47,20 @@ def get_vector_store(
             name,
             vectors_config=models.VectorParams(size=size, distance=models.Distance.COSINE),
         )
+    _create_indexes(client, name)
 
     return QdrantVectorStore(client=client, collection_name=name, embedding=embeddings)
 
+
+
+def _create_indexes(client: QdrantClient, name: str) -> None:
+    """Index the fields we filter by. Qdrant Cloud refuses to filter without this."""
+    indexed = client.get_collection(name).payload_schema or {}
+    for field in ("metadata.workspace_id", "metadata.source_id"):
+        if field not in indexed:
+            client.create_payload_index(
+                name, field, field_schema=models.PayloadSchemaType.KEYWORD, wait=True
+            )
 
 
 def _collection_name(embeddings: Embeddings) -> str:

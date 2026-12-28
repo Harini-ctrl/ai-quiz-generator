@@ -23,6 +23,7 @@ dependencies = [
     "python-multipart>=0.0.37",
     "redis>=8.2.1",
     "tavily-python>=0.8.5",
+    "truststore>=0.10.5",
     "uvicorn>=0.58.0",
 ]
 
