@@ -1,6 +1,8 @@
-# QuizGecko clone
+# AI Quiz Generator
 
 Turn learning material into quizzes, mind maps and a chat tutor that cites its sources.
+
+**Live demo:** <https://ai-quiz-generator-production-aaae67ff.up.railway.app> (the first visit can be slow while the app wakes up)
 
 ## Features
 
