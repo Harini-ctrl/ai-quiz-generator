@@ -41,7 +41,7 @@ jobs:
           docker run --rm --memory 512m -e GEMINI_API_KEY=test app .venv/bin/python -c "
           import resource
           from quizgecko.api.main import app
-          paths = {route.path for route in app.routes}
+          paths = {getattr(route, 'path', '') for route in app.routes}
           assert '/{path:path}' in paths, 'the built frontend is missing'
           print('Peak memory (MB):', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
           "
