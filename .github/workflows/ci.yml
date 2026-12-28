@@ -30,3 +30,18 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t app .
+      - name: The app loads, and stays within a small host's memory
+        run: |
+          docker run --rm --memory 512m -e GEMINI_API_KEY=test app .venv/bin/python -c "
+          import resource
+          from quizgecko.api.main import app
+          paths = {route.path for route in app.routes}
+          assert '/{path:path}' in paths, 'the built frontend is missing'
+          print('Peak memory (MB):', resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
+          "
