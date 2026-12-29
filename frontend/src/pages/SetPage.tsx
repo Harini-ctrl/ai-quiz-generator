@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { api, type Difficulty } from "../api";
 import { invalidate, useSetData } from "../data";
-import { useSet, useStats, type SetRef } from "../store";
+import { clearResult, useSet, useStats, type SetRef } from "../store";
 import { Icon } from "../components/Icon";
 import { Gecko, Menu, Modal, Tile, ago, sourceEmoji, useToast } from "../components/ui";
 import { useSetDialogs } from "../components/SetActions";
@@ -59,6 +59,7 @@ function SetView({ set }: { set: SetRef }) {
     setGenError("");
     try {
       const res = await api.generate(set.token, ["quiz", "mind_map"], difficulty, count);
+      if (res.results.quiz?.artifact_id) clearResult(set.id);
       const failed = Object.entries(res.results).filter(([, o]) => !o.artifact_id).map(([k, o]) => `${k === "quiz" ? "Quiz" : "Mind map"}: ${o.error}`);
       await refresh();
       if (failed.length) setGenError(failed.join(" · "));

@@ -87,6 +87,10 @@ export function renameSet(id: string, name: string) {
 }
 export function removeSet(id: string) {
   saveSets(sets.filter((s) => s.id !== id));
+  clearResult(id);
+}
+/** A new quiz replaced the old one, so the old score and missed questions no longer apply. */
+export function clearResult(id: string) {
   const rest = { ...stats.results };
   delete rest[id];
   saveStats({ ...stats, results: rest });
