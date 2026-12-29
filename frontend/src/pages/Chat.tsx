@@ -111,6 +111,24 @@ export default function ChatPage() {
   );
 }
 
+// The passages are Markdown: hide the marks that would only be noise here.
+const plain = (s: string) => s.replace(/^#{1,6}\s+/gm, "").replace(/^\s*-{3,}\s*$/gm, "").replace(/\*\*|`/g, "").replace(/\n{3,}/g, "\n\n");
+
+/** The whole passage, with the sentence that supports the answer marked. */
+function Passage({ s, number }: { s: SourceReference; number: number }) {
+  const mark = useRef<HTMLElement>(null);
+  useEffect(() => { mark.current?.scrollIntoView({ block: "nearest" }); }, [s]);
+  const at = s.quote ? s.text.indexOf(s.quote) : -1;
+  return (
+    <div className="cite-text">
+      <b>Passage {number}</b>{"\n"}
+      {at < 0 || !s.quote ? plain(s.text) : (
+        <>{plain(s.text.slice(0, at))}<mark ref={mark}>{plain(s.quote)}</mark>{plain(s.text.slice(at + s.quote.length))}</>
+      )}
+    </div>
+  );
+}
+
 function Bubble({ m }: { m: Msg }) {
   const [open, setOpen] = useState<number | null>(null);
   if (m.role === "user") return <div className="msg user"><div className="bubble">{m.content}</div></div>;
@@ -123,11 +141,12 @@ function Bubble({ m }: { m: Msg }) {
             <div className="cites" aria-label="Sources">
               {m.sources.map((s, i) => (
                 <button key={s.chunk_id + i} className={`cite ${open === i ? "on" : ""}`} aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
-                  📎 {s.filename}{s.start_time != null ? ` · ${mmss(s.start_time)}` : ""}
+                  <span>📎 {i + 1} · {s.filename}{s.start_time != null ? ` · ${mmss(s.start_time)}` : ""}</span>
+                  {s.quote && <q>{plain(s.quote)}</q>}
                 </button>
               ))}
             </div>
-            {open !== null && <div className="cite-text">{m.sources[open].text}</div>}
+            {open !== null && <Passage s={m.sources[open]} number={open + 1} />}
           </>
         )}
       </div>

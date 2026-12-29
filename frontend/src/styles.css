@@ -406,10 +406,12 @@ label.lbl { display: block; color: var(--muted); font-size: 14px; margin: 22px 0
 .msg.bot .bubble { background: var(--panel); border: 1px solid var(--line); border-radius: 20px 20px 20px 4px; }
 .msg .bubble ul { margin: 8px 0; padding-left: 22px; white-space: normal; }
 .msg .bubble code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
-.cites { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; white-space: normal; }
-.cite { font-size: 13px; border: 1px solid var(--line-strong); background: var(--bg); border-radius: 999px; padding: 4px 12px; color: var(--muted); }
+.cites { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 12px; white-space: normal; }
+.cite { font-size: 13px; border: 1px solid var(--line-strong); background: var(--bg); border-radius: 14px; padding: 6px 12px; text-align: left; overflow-wrap: anywhere; color: var(--muted); }
 .cite:hover, .cite.on { color: var(--text); border-color: var(--lime); }
 .cite-text { margin-top: 10px; font-size: 14px; color: var(--muted); border-left: 3px solid var(--lime); padding: 6px 0 6px 12px; white-space: pre-wrap; max-height: 180px; overflow-y: auto; }
+.cite q { display: block; margin-top: 2px; color: var(--text); }
+.cite-text mark { background: var(--lime); color: var(--lime-ink); border-radius: 4px; padding: 1px 3px; }
 .suggest { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .suggest button { border: 1px solid var(--line-strong); background: transparent; border-radius: 999px; padding: 10px 18px; }
 .suggest button:hover { border-color: var(--lime); background: var(--lime-soft); }

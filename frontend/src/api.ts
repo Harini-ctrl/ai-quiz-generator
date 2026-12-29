@@ -47,6 +47,7 @@ export interface SourceReference {
   filename: string;
   chunk_id: string;
   text: string;
+  quote?: string | null;
   start_time?: number | null;
   end_time?: number | null;
 }
