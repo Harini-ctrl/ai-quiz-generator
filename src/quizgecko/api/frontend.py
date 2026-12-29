@@ -29,6 +29,8 @@ def serve_frontend(app: FastAPI, folder: str) -> None:
             raise HTTPException(404, "Not found")
         file = (root / path).resolve()
         if not (file.is_relative_to(root) and file.is_file()):
+            if path.startswith("assets/"):  # from an older build: not a page
+                raise HTTPException(404, "Not found")
             # A page such as /workspaces/123/quiz: React works out what to show.
             file = root / "index.html"
         headers = dict(SECURITY_HEADERS)

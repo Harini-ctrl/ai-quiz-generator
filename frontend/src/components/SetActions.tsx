@@ -85,7 +85,7 @@ function RemoveDialog({ set, onClose }: { set: SetRef; onClose: () => void }) {
       <div className="actions">
         <button className="btn ghost" onClick={onClose}>Cancel</button>
         <button className="btn danger" disabled={busy} onClick={remove}>
-          <Icon name="trash" size={18} /> Delete
+          <Icon name="trash" size={18} /> {busy ? "Deleting…" : "Delete"}
         </button>
       </div>
     </Modal>

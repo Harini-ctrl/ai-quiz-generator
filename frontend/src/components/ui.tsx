@@ -98,7 +98,8 @@ export function Menu({ children, label = "More options" }: { children: ReactNode
       <button className="icon-btn" style={{ border: 0 }} aria-label={label} aria-haspopup="menu" aria-expanded={open} onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen(!open); }}>
         <Icon name="more" />
       </button>
-      {open && <div className="menu" role="menu" onClick={() => setOpen(false)}>{children}</div>}
+      {/* A menu can sit inside a card that is a link: its clicks must not follow the link. */}
+      {open && <div className="menu" role="menu" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen(false); }}>{children}</div>}
     </div>
   );
 }

@@ -50,6 +50,7 @@ export default function MindMapPage() {
         setSize({ w, h });
         setRenderError("");
       } catch (e) {
+        console.error("The mind map could not be drawn:", e);
         document.getElementById(`d${rid}`)?.remove();
         if (live) setRenderError((e as Error).message || "The diagram couldn't be drawn.");
       }
@@ -136,7 +137,8 @@ export default function MindMapPage() {
               : renderError ? (
                 <>
                   <b style={{ color: "var(--bad)" }}>The mind map couldn't be drawn.</b>
-                  <span>The model's diagram code had a syntax problem. Regenerate from the set page to try again.</span>
+                  <span>Reload the page first. If that doesn't help, regenerate it from the set page.</span>
+                  <button className="btn sm" onClick={() => window.location.reload()}>Reload</button>
                   {code && <pre className="mm-code">{code}</pre>}
                 </>
               )
