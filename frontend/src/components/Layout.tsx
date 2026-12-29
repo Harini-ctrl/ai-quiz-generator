@@ -14,7 +14,7 @@ export default function Layout() {
     <div className={`shell ${collapsed ? "collapsed" : ""}`}>
       <aside className="sidebar" aria-label="Sidebar">
         <div className="sidebar-top">
-          <Link to="/home" aria-label="QuizQecko home"><Logo /></Link>
+          <Link to="/home" aria-label="AI Quiz Generator home"><Logo /></Link>
           <button className="icon-btn" aria-label="Hide sidebar" onClick={() => setCollapsed(true)}><Icon name="panel" /></button>
         </div>
         <div className="new-set">

@@ -1,4 +1,4 @@
-# QuizQecko frontend
+# AI Quiz Generator frontend
 
 React + TypeScript + Vite client for the QuizGecko FastAPI backend.
 

@@ -38,7 +38,7 @@ export default function Library() {
         <div className="empty">
           <div className="big">📚</div>
           <h2>Your library is empty</h2>
-          <p>Upload a PDF, paste some notes or drop in a web link and QuizQecko turns it into a quiz, a mind map and a chat tutor.</p>
+          <p>Upload a PDF, paste some notes or drop in a web link and AI Quiz Generator turns it into a quiz, a mind map and a chat tutor.</p>
           <Link to="/create" className="btn primary">Make your first set</Link>
         </div>
       ) : (

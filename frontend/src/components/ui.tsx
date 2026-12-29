@@ -37,7 +37,7 @@ export function Swatch({ id }: { id: string }) {
 }
 
 export function Logo() {
-  return <span className="logo">Quiz<b>Q</b>ecko</span>;
+  return <span className="logo"><b>AI</b>&nbsp;Quiz Generator</span>;
 }
 
 // ---- the mascot -------------------------------------------------------------

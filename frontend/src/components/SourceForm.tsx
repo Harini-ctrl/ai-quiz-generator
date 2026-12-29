@@ -125,7 +125,7 @@ export default function SourceForm({
       {mode === "url" && (
         <>
           <input className="field plain" type="url" inputMode="url" placeholder="https://en.wikipedia.org/wiki/…" value={url} onChange={(e) => setUrl(e.target.value)} aria-label="Web address" autoFocus />
-          <p className="note">QuizQecko reads the page's text. Pages behind a login, and YouTube links, may not work.</p>
+          <p className="note">AI Quiz Generator reads the page's text. Pages behind a login, and YouTube links, may not work.</p>
         </>
       )}
 
