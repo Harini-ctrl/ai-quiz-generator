@@ -61,7 +61,7 @@ export default function MindMapPage() {
   const fit = useCallback(() => {
     const el = canvas.current;
     if (!el || !size.w) return;
-    const k = Math.min(1, Math.min((el.clientWidth - 48) / size.w, (el.clientHeight - 48) / size.h));
+    const k = Math.max(MIN, Math.min(1, (el.clientWidth - 48) / size.w, (el.clientHeight - 48) / size.h));
     setView({ k, x: (el.clientWidth - size.w * k) / 2, y: (el.clientHeight - size.h * k) / 2 });
   }, [size]);
   useEffect(fit, [fit]);

@@ -79,9 +79,9 @@ def sent(gemini):
 
 
 def test_structured_output(gemini):
-    gemini["answer"] = '{"mermaid": "flowchart LR"}'
+    gemini["answer"] = '{"title": "Plants", "topics": []}'
     mind_map = generate_mind_map(LearningBlueprint(title="T", topics=[]))
-    assert mind_map.mermaid == "flowchart LR"
+    assert 'root("Plants")' in mind_map.mermaid
     assert sent(gemini)["generationConfig"]["responseMimeType"] == "application/json"
 
 
